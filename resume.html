@@ -1,0 +1,288 @@
+<?php
+$messageSent = false;
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = htmlspecialchars($_POST["name"]);
+    $email = htmlspecialchars($_POST["email"]);
+    $subject = htmlspecialchars($_POST["subject"]);
+    $message = htmlspecialchars($_POST["message"]);
+
+    // Here you can later use mail() function or save to database
+    $messageSent = true;
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amani Gundu Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">  
+  <!-- <link rel="stylesheet" href="css/index.css"> -->
+   <style>
+    
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:#081b29;color:#fff;line-height:1.6}
+    .navbar{width:100%;padding:20px 10%;display:flex;justify-content:space-between;align-items:center;background:#051129;position:sticky;top:0;z-index:1000}
+    .logo{font-size:32px;font-weight:700}
+    .navbar ul{display:flex;list-style:none;gap:28px}
+    .navbar a{text-decoration:none;color:#fff;font-size:20px;transition:.3s}
+    .navbar a:hover{color:#0ef}
+    .home,.about,.skills,.projects,.contact{padding:90px 10%}
+    .home{min-height:100vh;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+    .home-content{max-width:650px}
+    .home-content h3{font-size:34px;margin-bottom:10px}
+    .home-content h1{font-size:64px;line-height:1.1;margin-bottom:10px}
+    .typing-text{font-size:32px;margin-bottom:18px}
+    .typing-text span{color:#0ef;border-right:3px solid #0ef;padding-right:5px;animation:blink .7s infinite}
+    @keyframes blink{50%{border-color:transparent}}
+    #typed-para{font-size:20px;color:#d8d8d8;max-width:700px}
+    .social-icons{margin-top:30px;display:flex;gap:18px}
+    .social-icons a,.contact-icons a{width:52px;height:52px;border:2px solid #0ef;border-radius:50%;display:flex;justify-content:center;align-items:center;color:#0ef;text-decoration:none;font-size:22px;transition:.4s;box-shadow:0 0 10px rgba(0,238,255,.2)}
+    .social-icons a:hover,.contact-icons a:hover{background:#0ef;color:#081b29;box-shadow:0 0 20px #0ef;transform:translateY(-3px)}
+    .home-image,.about-img{display:flex;justify-content:center;align-items:center;flex:1;min-width:320px}
+    .glow-circle{position:relative;width:420px;height:420px;border-radius:50%;display:flex;justify-content:center;align-items:center;background:#fff;padding:6px;box-shadow:0 0 25px rgba(255,255,255,.25)}
+    .glow-circle::before{content:"";position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle,rgba(0,255,255,.25),rgba(128,0,255,.15),transparent 70%);filter:blur(20px)}
+    .image-circle{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;border:6px solid rgba(255,255,255,.9);z-index:1}
+    .image-circle img{width:100%;height:100%;object-fit:cover;display:block}
+    .about{display:flex;justify-content:space-between;align-items:center;gap:70px;flex-wrap:wrap}
+    .about-text{flex:1;min-width:320px}
+    .about-text h2,.section-title{font-size:44px;margin-bottom:20px}
+    .about-text h2 span,.section-title span{color:#0ef}
+    .about-text h4{font-size:30px;margin-bottom:20px}
+    .about-text p{font-size:19px;color:#d6d6d6;margin-bottom:28px;text-align:justify}
+    .btn-box,.contact-btn{display:inline-block;padding:14px 30px;background:#0ef;color:#081b29;font-size:18px;font-weight:700;text-decoration:none;border:none;border-radius:40px;cursor:pointer;box-shadow:0 0 15px #0ef;transition:.3s}
+    .btn-box:hover,.contact-btn:hover{transform:translateY(-3px);box-shadow:0 0 24px #0ef}
+    .skills-container{display:flex;justify-content:space-between;gap:50px;flex-wrap:wrap}
+    .technical-skills,.professional-skills{flex:1 1 400px}
+    .technical-skills h3,.professional-skills h3{font-size:28px;margin-bottom:25px}
+    .skill-bar{margin-bottom:25px}
+    .skill-info{display:flex;justify-content:space-between;margin-bottom:8px;font-size:16px}
+    .bar{width:100%;height:10px;background:#1e2a38;border-radius:10px;overflow:hidden}
+    .progress{width:0;height:100%;border-radius:10px;transition:width 1.8s ease}
+    .progress.html{background:linear-gradient(90deg,#ff6a00,#ff9f43)}
+    .progress.css{background:linear-gradient(90deg,#2196f3,#64b5f6)}
+    .progress.javascript{background:linear-gradient(90deg,#f7df1e,#ffd54f)}
+    .progress.php{background:linear-gradient(90deg,#8e44ad,#b39ddb)}
+    .skills.show-bars .progress.html{width:90%}
+    .skills.show-bars .progress.css{width:85%}
+    .skills.show-bars .progress.javascript{width:80%}
+    .skills.show-bars .progress.php{width:75%}
+    .circle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:35px 30px;justify-items:center}
+    .circle-card{text-align:center}
+    .circle-progress{--value:0;width:140px;height:140px;border-radius:50%;background:conic-gradient(#0ef calc(var(--value) * 1%), #1e2a38 0);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 15px rgba(0,238,255,.15);transform:scale(.8);opacity:0;transition:all 1s ease}
+    .circle-progress::before{content:"";position:absolute;width:105px;height:105px;background:#081b29;border-radius:50%}
+    .circle-inner{position:relative;z-index:1;font-size:24px;font-weight:700}
+    .skills.show-bars .circle-progress{transform:scale(1);opacity:1}
+    .projects-container{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:40px}
+    .project-card{position:relative;overflow:hidden;border-radius:20px;height:320px;box-shadow:0 0 20px rgba(0,0,0,.35);cursor:pointer}
+    .project-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+    .project-layer{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.2),rgba(0,238,255,.85));display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px;text-align:center;transform:translateY(100%);transition:transform .5s ease}
+    .project-layer h4{font-size:22px;margin-bottom:12px}
+    .project-layer p{font-size:16px;color:#081b29;margin-bottom:18px}
+    .project-layer a{width:50px;height:50px;background:#fff;color:#081b29;border-radius:50%;display:flex;justify-content:center;align-items:center;text-decoration:none;font-size:20px}
+    .project-card:hover img{transform:scale(1.08)}
+    .project-card:hover .project-layer{transform:translateY(0)}
+    .contact{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center}
+    .contact-left h3{font-size:32px;margin:10px 0 18px}
+    .contact-left p,.contact-info p{font-size:18px;color:#d6d6d6;margin-bottom:12px}
+    .contact-info{margin:24px 0 30px}
+    .contact-info i{color:#0ef;margin-right:10px}
+    .contact-icons{display:flex;gap:18px;margin-top:20px}
+    .contact-right form{display:flex;flex-direction:column;gap:18px}
+    .contact-right input,.contact-right textarea{width:100%;padding:18px 20px;border:none;outline:none;border-radius:10px;background:#d9d9d9;color:#111;font-size:18px;resize:none}
+    .whatsapp-float{position:fixed;right:25px;bottom:25px;width:60px;height:60px;background:#25d366;color:#fff;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:32px;text-decoration:none;box-shadow:0 8px 20px rgba(37,211,102,.35);z-index:1000}
+    .reveal{opacity:0;transition:all 1s ease}.reveal.top{transform:translateY(-60px)}.reveal.left{transform:translateX(-80px)}.reveal.right{transform:translateX(80px)}.reveal.bottom{transform:translateY(80px)}.reveal.active{opacity:1;transform:translate(0,0) scale(1)}
+    @media(max-width:992px){.navbar{padding:20px 5%}.navbar ul{gap:14px}.navbar a{font-size:16px}.home,.about,.contact{flex-direction:column;grid-template-columns:1fr;text-align:center}.home-content h1{font-size:48px}.home-content h3,.typing-text{font-size:28px}.social-icons,.contact-icons{justify-content:center}.glow-circle{width:300px;height:300px}.projects-container{grid-template-columns:1fr}.skills-container{flex-direction:column}.circle-progress{width:120px;height:120px}.circle-progress::before{width:88px;height:88px}}
+
+   </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Portfolio</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </header>
+
+  <section class="home" id="home">
+    <div class="home-content">
+      <h3>Hello, It's Me</h3>
+      <h1>Amani Gundu</h1>
+      <h3 class="typing-text">And I'm a <span id="typed-role"></span></h3>
+      <p id="typed-para"></p>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/amani-gundu-323383250/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/@amanigraceg" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.instagram.com/amani_grace_g/" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="home-image">
+      <div class="glow-circle">
+        <div class="image-circle">
+          <img src="images/passphoto.jpeg" alt="Profile Image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-img reveal left">
+      <div class="glow-circle">
+        <div class="image-circle">
+          <img src="images/passphoto.jpeg" alt="About Image">
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal right">
+      <h2>About <span>Me</span></h2>
+      <h4>Software development Engineer</h4>
+      <p>I am a Software Development Engineer with a strong interest in frontend development and creating user-friendly web applications. I have worked on website projects in frontend development, which helped me gain practical experience in responsive design, interactive interfaces, and modern web technologies.</p>
+      <a href="#contact" class="btn-box">More About Me</a>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2 class="section-title reveal top">My <span>Skills</span></h2>
+    <div class="skills-container">
+      <div class="technical-skills reveal left">
+        <h3>Technical Skills</h3>
+        <div class="skill-bar"><div class="skill-info"><span>HTML</span><span>90%</span></div><div class="bar"><div class="progress html"></div></div></div>
+        <div class="skill-bar"><div class="skill-info"><span>CSS</span><span>85%</span></div><div class="bar"><div class="progress css"></div></div></div>
+        <div class="skill-bar"><div class="skill-info"><span>JavaScript</span><span>80%</span></div><div class="bar"><div class="progress javascript"></div></div></div>
+        <div class="skill-bar"><div class="skill-info"><span>PHP</span><span>75%</span></div><div class="bar"><div class="progress php"></div></div></div>
+        <div class="skill-bar"><div class="skill-info"><span>SQL</span><span>85%</span></div><div class="bar"><div class="progress php"></div></div></div>
+        <div class="skill-bar"><div class="skill-info"><span>PYTHON</span><span>90%</span></div><div class="bar"><div class="progress php"></div></div></div>
+        <div class="skill-bar"><div class="skill-info"><span>C</span><span>80%</span></div><div class="bar"><div class="progress php"></div></div></div>
+      </div>
+      <div class="professional-skills reveal right">
+        <h3>Professional Skills</h3>
+        <div class="circle-grid">
+          <div class="circle-card"><div class="circle-progress" style="--value: 90;"><div class="circle-inner">90%</div></div><p>Creativity</p></div>
+          <div class="circle-card"><div class="circle-progress" style="--value: 85;"><div class="circle-inner">85%</div></div><p>Communication</p></div>
+          <div class="circle-card"><div class="circle-progress" style="--value: 80;"><div class="circle-inner">80%</div></div><p>Problem Solving</p></div>
+          <div class="circle-card"><div class="circle-progress" style="--value: 90;"><div class="circle-inner">90%</div></div><p>Teamwork</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 class="section-title reveal top">My <span>Projects</span></h2>
+    <div class="projects-container">
+      <div class="project-card reveal bottom">
+        <img src="images/unnamed.jpg" alt="TheWaterberry Website">
+        <div class="project-layer">
+          <h4>TheWaterberry Website</h4>
+          <p>A responsive frontend e-commerce website designed with a clean user interface and smooth user experience.</p>
+          <a href="thewaterberry.html"><i class="fa-solid fa-up-right-from-square"></i></a>
+        </div>
+      </div>
+      <div class="project-card reveal bottom">
+        <img src="images/tomato copy.jpg" alt="Tomato Leaf Disease Detection">
+        <div class="project-layer">
+          <h4>Tomato Leaf Disease Detection Using ML</h4>
+          <p>A machine learning project developed to identify tomato leaf diseases accurately using image-based prediction.</p>
+          <a href="tomato_detection.html"><i class="fa-solid fa-up-right-from-square"></i></a>
+        </div>
+      </div>
+      <div class="project-card reveal bottom">
+        <img src="images/face.jpg" alt="Face Detection Using OpenCV Python">
+        <div class="project-layer">
+          <h4>Face Detection Using OpenCV Python</h4>
+          <p>A computer vision project that detects human faces in real time using OpenCV and Python.</p>
+          <a href="face_detection.html"><i class="fa-solid fa-up-right-from-square"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a href="https://wa.me/917893638990" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <section class="contact" id="contact">
+    <div class="contact-left reveal left">
+      <h2 class="section-title">Contact <span>Me</span></h2>
+      <h3>Let's Work Together</h3>
+      <p>I am interested in frontend development and software development opportunities. I enjoy building clean, responsive, and user-friendly websites.</p>
+      <div class="contact-info">
+        <p><i class="fa-solid fa-envelope"></i> amanigundu15@gmail.com</p>
+        <p><i class="fa-solid fa-phone"></i> 7893638990</p>
+      </div>
+      <div class="contact-icons">
+        <a href="https://www.instagram.com/amani_grace_g/"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@amanigraceg"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.linkedin.com/in/amani-gundu-323383250/"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <!-- <div class="contact-right reveal right">
+      <?php if ($messageSent): ?>
+        <p style="color:green; font-weight:bold; margin-bottom:15px;">Message submitted successfully!</p>
+      <?php endif; ?>
+
+      <form action="" method="POST">
+        <input type="text" name="name" placeholder="Enter Your Name" required>
+        <input type="email" name="email" placeholder="Enter Your Email" required>
+        <input type="text" name="subject" placeholder="Enter Your Subject" required>
+        <textarea name="message" rows="8" placeholder="Enter Your Message" required></textarea>
+        <button type="submit" class="contact-btn">Submit</button>
+      </form>
+    </div> -->
+  </section>
+
+  <script>
+    const roles=["Software Development Engineer","Frontend Developer","Passionate Web Creator"];
+    const typedRole=document.getElementById("typed-role");
+    let roleIndex=0,charIndex=0,isDeleting=false;
+    function typeRole(){
+      const currentRole=roles[roleIndex];
+      typedRole.textContent=isDeleting?currentRole.substring(0,charIndex--):currentRole.substring(0,charIndex++);
+      let speed=isDeleting?70:120;
+      if(!isDeleting&&charIndex===currentRole.length+1){speed=1200;isDeleting=true}
+      else if(isDeleting&&charIndex===0){isDeleting=false;roleIndex=(roleIndex+1)%roles.length;speed=300}
+      setTimeout(typeRole,speed)
+    }
+    typeRole();
+
+    const paragraphText="I'm a web designer with hands-on experience in frontend development. My expertise is creating responsive websites, clean UI designs, interactive sections, and user-friendly digital experiences.";
+    const typedPara=document.getElementById("typed-para");
+    let paraIndex=0;
+    function typeParagraph(){
+      if(paraIndex<paragraphText.length){
+        typedPara.textContent+=paragraphText.charAt(paraIndex);
+        paraIndex++;
+        setTimeout(typeParagraph,30)
+      }
+    }
+    setTimeout(typeParagraph,500);
+
+    const reveals=document.querySelectorAll('.reveal');
+    const skillsSection=document.querySelector('.skills');
+    function revealOnScroll(){
+      const windowHeight=window.innerHeight;
+      reveals.forEach((element)=>{
+        const elementTop=element.getBoundingClientRect().top;
+        if(elementTop < windowHeight - 120){
+          element.classList.add('active')
+        }
+      });
+      if(skillsSection){
+        const skillsTop=skillsSection.getBoundingClientRect().top;
+        if(skillsTop < windowHeight - 120){
+          skillsSection.classList.add('show-bars')
+        }
+      }
+    }
+    window.addEventListener('scroll',revealOnScroll);
+    window.addEventListener('load',revealOnScroll);
+  </script>
+</body>
+</html>
